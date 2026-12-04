@@ -1,5 +1,14 @@
 # VPA Profile Operator
 
+**No per-workload VPA objects to write or tune. Maintain scaling-threshold
+profiles in one ConfigMap and select a profile with a workload annotation.**
+
+The operator creates and maintains the VPA object for each opted-in Deployment
+or StatefulSet, so application teams do not need to create VPA manifests or
+manually tune individual VPAs. Define the supported tuning settings once in
+named profiles, then update them centrally to apply policy changes to every
+managed workload using that profile.
+
 The VPA Profile Operator watches `apps/v1` Deployments and StatefulSets for the
 `metadata.annotations["vpa-scale-profile"]` annotation. It reads named presets
 from one central ConfigMap and reconciles one `VerticalPodAutoscaler` per
